@@ -19,7 +19,7 @@ You’ll need `uv` and Docker. FastAPI runs on your Mac, and PostgreSQL runs in 
      --name library-postgres \
      --publish 127.0.0.1:5433:5432 \
      --env POSTGRES_USER=library_user \
-     --env POSTGRES_PASSWORD=library_local_password \
+     --env POSTGRES_PASSWORD='<DB_PASSWORD>' \
      --env POSTGRES_DB=library_db \
      --volume library-postgres-data:/var/lib/postgresql/data \
      postgres:16
@@ -27,12 +27,12 @@ You’ll need `uv` and Docker. FastAPI runs on your Mac, and PostgreSQL runs in 
 3. In the same terminal, set the database URL, create the tables, and start the API:
 
    ```bash
-   export DATABASE_URL='postgresql+psycopg://library_user:library_local_password@127.0.0.1:5433/library_db'
+   export DATABASE_URL='postgresql+psycopg://library_user:<DB_PASSWORD>@127.0.0.1:5433/library_db'
    uv run python -c 'from database import engine; from models import Base; Base.metadata.create_all(engine)'
    uv run uvicorn main:app --reload
    ```
 
-   The password above is an example for local development.
+   Replace `<DB_PASSWORD>` with your PostgreSQL password in each command.
 
 ## Postman demo
 
@@ -56,7 +56,7 @@ Create the test database once, then use it to create the tables and run the test
 
 ```bash
 docker exec library-postgres createdb -U library_user library_test_db
-export DATABASE_URL='postgresql+psycopg://library_user:library_local_password@127.0.0.1:5433/library_test_db'
+export DATABASE_URL='postgresql+psycopg://library_user:<DB_PASSWORD>@127.0.0.1:5433/library_test_db'
 uv run python -c 'from database import engine; from models import Base; Base.metadata.create_all(engine)'
 uv run pytest
 ```
